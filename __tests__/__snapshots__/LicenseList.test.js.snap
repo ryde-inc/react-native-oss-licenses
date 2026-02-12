@@ -1,0 +1,45 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`LicenseList スタイルが指定された場合に正しくレンダリングされること 1`] = `
+<View
+  style={
+    {
+      "padding": 10,
+    }
+  }
+>
+  <FlatList
+    data={
+      [
+        {
+          "license": "MIT",
+          "project": "Project 1",
+        },
+      ]
+    }
+    keyExtractor={[Function]}
+    renderItem={[Function]}
+  />
+</View>
+`;
+
+exports[`LicenseList 正しくレンダリングされること 1`] = `
+<View>
+  <FlatList
+    data={
+      [
+        {
+          "license": "MIT",
+          "project": "Project 1",
+        },
+        {
+          "license": "Apache-2.0",
+          "project": "Project 2",
+        },
+      ]
+    }
+    keyExtractor={[Function]}
+    renderItem={[Function]}
+  />
+</View>
+`;

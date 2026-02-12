@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`LicenseItem 正しくレンダリングされること 1`] = `
+<View
+  style={
+    {
+      "padding": 16,
+    }
+  }
+>
+  <Text
+    style={
+      {
+        "color": "rgba(0, 0, 0, 0.87)",
+        "fontSize": 16,
+        "fontWeight": "bold",
+      }
+    }
+  >
+    Test Project
+  </Text>
+  <View
+    style={
+      {
+        "backgroundColor": "#f7f7f9",
+        "borderColor": "#999",
+        "borderRadius": 4,
+        "borderWidth": 1,
+        "marginTop": 8,
+        "padding": 16,
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "rgba(0, 0, 0, 0.54)",
+          "fontSize": 12,
+          "fontWeight": "normal",
+        }
+      }
+    >
+      MIT
+    </Text>
+  </View>
+</View>
+`;
