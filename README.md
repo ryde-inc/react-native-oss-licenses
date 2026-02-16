@@ -5,7 +5,7 @@ A license list generator of all your dependencies for react-native applications.
 ## Installation
 
 ```
-yarn add -D heathrow-inc/react-native-oss-licenses
+yarn add -D ryde-inc/react-native-oss-licenses
 ```
 
 ### iOS
@@ -16,12 +16,19 @@ No additional steps are required.
 
 Install [Gradle License Plugin](https://github.com/jaredsburrows/gradle-license-plugin).
 
+#### Gradle License Plugin Version
+
+| React Native | Gradle | gradle-license-plugin |
+| ------------ | ------ | --------------------- |
+| 0.72 以前    | 7.x    | 0.8.42                |
+| 0.73 以降    | 8.x    | 0.9.6                 |
+
 ```android/build.gradle
 buildscript {
     // ...
     dependencies {
         // ...
-        classpath 'com.jaredsburrows:gradle-license-plugin:0.8.42' // <- ADD
+        classpath 'com.jaredsburrows:gradle-license-plugin:0.9.6' // <- ADD
     }
 }
 ```
@@ -48,26 +55,41 @@ yarn run react-native-oss-licenses > ./licenses.json
 
 ## Example
 
-```
-const licenses = require('./licenses.json')
+### Using the built-in components
 
-const LicenseList = () => {
+```javascript
+import React from 'react'
+import { LicenseList } from 'react-native-oss-licenses'
+import licenses from './licenses.json'
+
+const LicenseScreen = () => {
+  return <LicenseList data={licenses} style={{ flex: 1 }} />
+}
+
+export default LicenseScreen
+```
+
+### Using custom components
+
+```javascript
+import React from 'react'
+import { FlatList, Text, View } from 'react-native'
+import licenses from './licenses.json'
+
+const LicenseScreen = () => {
   return (
     <FlatList
       data={licenses}
+      keyExtractor={(_, index) => index.toString()}
       renderItem={({ item }) => (
-        <LicenseItem item={item} />
-      )
+        <View>
+          <Text>{item.project}</Text>
+          <Text>{item.license}</Text>
+        </View>
+      )}
     />
   )
 }
 
-const LicenseItem = (license) => {
-  return (
-    <View>
-      <Text>{license.project}</Text>
-      <Text>{license.license}</Text>
-    </View>
-  )
-}
+export default LicenseScreen
 ```
