@@ -8,6 +8,18 @@ A license list generator of all your dependencies for react-native applications.
 yarn add -D ryde-inc/react-native-oss-licenses
 ```
 
+Yarn 2 以降（Berry）では、`ryde-inc/react-native-oss-licenses#<tag>` のような git の指定では入らない。Yarn は git の依存を入れるときにそのリポジトリのパッケージマネージャーで pack するが、pnpm には対応していないため（`Assertion failed: Unsupported workflow` になる）。GitHub の tarball の URL を指定する。
+
+```
+yarn add -D https://github.com/ryde-inc/react-native-oss-licenses/archive/refs/tags/<tag>.tar.gz
+```
+
+pnpm と npm は git の指定のままで入る。
+
+```
+pnpm add -D github:ryde-inc/react-native-oss-licenses#<tag>
+```
+
 ### iOS
 
 No additional steps are required.
@@ -51,6 +63,14 @@ licenseReport {
 
 ```
 yarn run react-native-oss-licenses > ./licenses.json
+```
+
+## Development
+
+```
+pnpm install
+pnpm lint
+pnpm test
 ```
 
 ## Example
