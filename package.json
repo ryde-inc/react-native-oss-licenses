@@ -41,5 +41,8 @@
     "react-native": "*",
     "react-native-vector-icons": "*"
   },
-  "packageManager": "pnpm@12.16.1"
+  "allowScripts": {
+    "lefthook": true,
+    "@parcel/watcher": false
+  }
 }

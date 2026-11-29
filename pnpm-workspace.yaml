@@ -1,8 +1,0 @@
-# phantom deps を防ぐため isolated を明示（pnpm 既定）。pnpm 11 以降は .npmrc の node-linker を読まない
-nodeLinker: isolated
-
-allowBuilds:
-  # postinstall で git の pre-commit フックを入れる
-  lefthook: true
-  # jest の watch で使う。OS ごとのビルド済みバイナリが optionalDependencies で入るので、ソースからのビルドは要らない
-  "@parcel/watcher": false
