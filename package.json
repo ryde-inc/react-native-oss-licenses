@@ -7,55 +7,39 @@
   "typings": "lib/index.d.ts",
   "bin": "bin/react-native-oss-licenses",
   "scripts": {
-    "lint": "eslint .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
     "test": "jest",
     "test:watch": "jest --watch"
   },
   "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!(react-native|@react-native|@react-native-community)/)"
-    ],
     "setupFiles": [
       "./jest.setup.js"
     ]
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pretty-quick --staged"
-    }
-  },
   "license": "MIT",
   "dependencies": {
-    "glob": "^7.1.3",
+    "glob": "^14.0.6",
     "license-checker": "^25.0.1",
-    "plist": "^3.0.1",
-    "prop-types": "^15.7.2",
-    "util": "^0.11.1"
+    "plist": "^5.1.2",
+    "prop-types": "^15.8.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.0",
-    "@babel/preset-env": "^7.29.0",
-    "@babel/preset-react": "^7.28.5",
-    "babel-jest": "^30.2.0",
-    "eslint": "^5.13.0",
-    "eslint-config-airbnb": "^17.1.0",
-    "eslint-config-prettier": "^4.0.0",
-    "eslint-plugin-import": "^2.14.0",
-    "eslint-plugin-jsx-a11y": "^6.1.1",
-    "eslint-plugin-prettier": "^3.0.1",
-    "eslint-plugin-react": "^7.30.0",
-    "husky": "^1.3.1",
-    "jest": "^30.2.0",
-    "metro-react-native-babel-preset": "^0.77.0",
-    "prettier": "^1.16.4",
-    "pretty-quick": "^1.10.0",
-    "react": "16.8.3",
-    "react-native": "0.59.5",
-    "react-test-renderer": "16.8.3"
+    "@babel/core": "^8.1.4",
+    "@babel/preset-env": "^8.1.4",
+    "@babel/preset-react": "^8.0.1",
+    "@biomejs/biome": "2.6.9",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "lefthook": "^2.2.4",
+    "react": "^19.3.1",
+    "react-test-renderer": "^19.3.1"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
     "react-native-vector-icons": "*"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }

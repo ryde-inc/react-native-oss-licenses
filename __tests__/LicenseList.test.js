@@ -1,6 +1,17 @@
 import React from 'react'
-import renderer from 'react-test-renderer'
-import LicenseList from '../lib/components/LicenseList'
+
+import renderer, { act } from 'react-test-renderer'
+
+import { LicenseList } from '../lib/components/LicenseList'
+
+// React 19 の react-test-renderer は act の中で描画しないと toJSON() が null になる
+const render = (element) => {
+  let instance
+  act(() => {
+    instance = renderer.create(element)
+  })
+  return instance.toJSON()
+}
 
 describe('LicenseList', () => {
   it('正しくレンダリングされること', () => {
@@ -14,7 +25,7 @@ describe('LicenseList', () => {
         license: 'Apache-2.0',
       },
     ]
-    const tree = renderer.create(<LicenseList data={data} />).toJSON()
+    const tree = render(<LicenseList data={data} />)
     expect(tree).toMatchSnapshot()
   })
 
@@ -25,9 +36,7 @@ describe('LicenseList', () => {
         license: 'MIT',
       },
     ]
-    const tree = renderer
-      .create(<LicenseList data={data} style={{ padding: 10 }} />)
-      .toJSON()
+    const tree = render(<LicenseList data={data} style={{ padding: 10 }} />)
     expect(tree).toMatchSnapshot()
   })
 })
